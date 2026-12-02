@@ -1,0 +1,102 @@
+
+@model ASPCoreFirstApp.ViewModels.MovieDetailsViewModel
+
+@{
+    ViewData["Title"] = "Détails du film";
+}
+
+<h2>@Model.Movie.Name</h2>
+
+<p>
+    <strong>Genre :</strong>
+    @Model.Movie.Genre?.Name
+</p>
+
+<p>
+    <strong>Disponibilité :</strong>
+    @(Model.Movie.IsAvailable ? "Disponible" : "Indisponible")
+</p>
+
+<hr />
+
+<h3>Avis des clients</h3>
+
+<p>
+    <strong>Moyenne :</strong>
+    @Model.AverageRating.ToString("0.00") / 5
+</p>
+
+@if (Model.Reviews.Count == 0)
+{
+    <p>Aucun avis pour ce film.</p>
+}
+else
+{
+    @foreach (var review in Model.Reviews)
+    {
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5>Note : @review.Rating / 5</h5>
+
+                <p>@review.Comment</p>
+
+
+                <small>
+                    @review.CreatedAt.ToLocalTime()
+                </small>
+            </div>
+        </div>
+    }
+}
+
+<hr />
+
+<h3>Donner un avis</h3>
+
+@if (TempData["ReviewSuccess"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["ReviewSuccess"]
+    </div>
+}
+
+@if (TempData["ReviewError"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ReviewError"]
+    </div>
+}
+
+<form asp-action="AddReview" method="post">
+
+    @Html.AntiForgeryToken()
+
+    <input type="hidden"
+           name="MovieId"
+           value="@Model.Movie.Id" />
+
+    <div class="mb-3">
+        <label for="Rating">Note (1 à 5)</label>
+
+        <input type="number"
+               id="Rating"
+               name="Rating"
+               min="1"
+               max="5"
+               required
+               class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label for="Comment">Commentaire</label>
+
+        <textarea id="Comment"
+                  name="Comment"
+                  required
+                  class="form-control"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Envoyer mon avis
+    </button>
+</form>

@@ -1,0 +1,50 @@
+ @model ASPCoreFirstApp.ViewModels.RentalCreateViewModel
+
+@{
+    ViewData["Title"] = "Réserver un film";
+}
+
+<div class="container mt-4">
+    <h2>Réserver un film</h2>
+
+    <div asp-validation-summary="ModelOnly"
+         class="text-danger mb-3"></div>
+
+    <form asp-action="Create" method="post">
+
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" asp-for="MovieId" />
+
+        <div class="mb-3">
+            <label class="form-label">Film</label>
+            <input class="form-control"
+                   value="@Model.MovieName"
+                   readonly />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="CustomerId"
+                   class="form-label">Client</label>
+
+            <select asp-for="CustomerId"
+                    asp-items="Model.Customers"
+                    class="form-select">
+                <option value="">-- Sélectionner un client --</option>
+            </select>
+
+            <span asp-validation-for="CustomerId"
+                  class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Confirmer la réservation
+        </button>
+
+        <a asp-controller="Movie"
+           asp-action="Index"
+           class="btn btn-secondary">
+            Annuler
+        </a>
+    </form>
+</div>

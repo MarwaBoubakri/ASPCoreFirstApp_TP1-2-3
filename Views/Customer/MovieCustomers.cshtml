@@ -1,0 +1,40 @@
+@model ASPCoreFirstApp.ViewModels.MovieCustomerViewModel
+
+@{
+    ViewData["Title"] = "Clients ayant réservé";
+}
+
+<h2>Clients ayant réservé : @Model.Movie.Name</h2>
+
+@if (Model.Customers != null && Model.Customers.Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nom du client</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var customer in Model.Customers)
+            {
+                <tr>
+                    <td>@customer.Id</td>
+                    <td>@customer.Name</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-info">
+        Aucun client n'a réservé ce film.
+    </div>
+}
+
+<a asp-controller="Movie"
+   asp-action="Index"
+   class="btn btn-secondary">
+    Retour aux films
+</a>

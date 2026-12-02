@@ -1,0 +1,26 @@
+@model ASPCoreFirstApp.Models.Review
+
+<h2>Ajouter un avis</h2>
+
+<form asp-action="Create" method="post">
+
+    <div class="mb-3">
+        <label asp-for="MovieId"></label>
+        <input asp-for="MovieId" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Rating"></label>
+        <input asp-for="Rating" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Comment"></label>
+        <textarea asp-for="Comment" class="form-control"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Enregistrer
+    </button>
+
+</form>

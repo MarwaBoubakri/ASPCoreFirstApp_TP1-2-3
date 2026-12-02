@@ -1,0 +1,146 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #1a5593;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+
+:root {
+    --cine-primary: #788a9887;
+    --cine-secondary: #70808269;
+    --cine-background: #F6F6F2;
+    --cine-surface: #FFFFFF;
+    --cine-text: #0c0c0d;
+    --cine-muted: #606b7f;
+}
+
+body {
+    background: var(--cine-background);
+    color: var(--cine-text);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.cine-navbar {
+    background: var(--cine-primary);
+    padding: 14px 0;
+}
+
+.navbar-brand {
+    letter-spacing: .3px;
+}
+
+.nav-link {
+    color: rgba(255,255,255,.85);
+    margin-left: 12px;
+    transition: color .2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #FFFFFF;
+}
+
+main {
+    flex: 1;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.page-title {
+    font-weight: 700;
+    color: var(--cine-primary);
+    margin-bottom: 5px;
+}
+
+.page-subtitle {
+    color: var(--cine-muted);
+    margin-bottom: 0;
+}
+
+.cine-card {
+    background: var(--cine-surface);
+    border: 1px solid #E5E9ED;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.table {
+    background: white;
+    vertical-align: middle;
+}
+
+.table thead th {
+    background: #EDF3F5;
+    color: var(--cine-primary);
+    white-space: nowrap;
+}
+
+.btn-primary {
+    background: var(--cine-secondary);
+    border-color: var(--cine-secondary);
+}
+
+.btn-primary:hover {
+    background: #2D6C72;
+    border-color: #2D6C72;
+}
+
+.form-control,
+.form-select {
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+.cine-footer {
+    background: #FFFFFF;
+    border-top: 1px solid #E5E9ED;
+    color: var(--cine-muted);
+}
+
+@media (max-width: 768px) {
+    .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .nav-link {
+        margin-left: 0;
+    }
+}
+
+
